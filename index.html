@@ -7,7 +7,7 @@
 <body>
   <p>処理中...</p>
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzPXXheY1xt2GE9bQF2fMcX3jnhiuGRYctuzQ5EnB0qTthvLSsIj-DLbOYBDZ5-paPC/exec";
     const STORAGE_KEY = "poc_saved_data";
 
     const params = new URLSearchParams(window.location.search);
@@ -23,7 +23,6 @@
       const nextUrl = `${GAS_WEBAPP_URL}?status=loaded&data=${encodeURIComponent(saved)}`;
       window.location.replace(nextUrl);
     } else {
-      // 直接GitHub側を開いた場合は読出しとしてGASへ渡す
       const saved = localStorage.getItem(STORAGE_KEY) || "";
       const nextUrl = `${GAS_WEBAPP_URL}?status=direct&data=${encodeURIComponent(saved)}`;
       window.location.replace(nextUrl);
