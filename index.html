@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>PoC Storage Bridge</title>
+</head>
+<body>
+  <p>処理中...</p>
+  <script>
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+    const STORAGE_KEY = "poc_saved_data";
+
+    const params = new URLSearchParams(window.location.search);
+    const action = params.get("action");
+
+    if (action === "save") {
+      const value = params.get("data") || "";
+      localStorage.setItem(STORAGE_KEY, value);
+      const nextUrl = `${GAS_WEBAPP_URL}?status=saved&data=${encodeURIComponent(value)}`;
+      window.location.replace(nextUrl);
+    } else if (action === "load") {
+      const saved = localStorage.getItem(STORAGE_KEY) || "";
+      const nextUrl = `${GAS_WEBAPP_URL}?status=loaded&data=${encodeURIComponent(saved)}`;
+      window.location.replace(nextUrl);
+    } else {
+      // 直接GitHub側を開いた場合は読出しとしてGASへ渡す
+      const saved = localStorage.getItem(STORAGE_KEY) || "";
+      const nextUrl = `${GAS_WEBAPP_URL}?status=direct&data=${encodeURIComponent(saved)}`;
+      window.location.replace(nextUrl);
+    }
+  </script>
+</body>
+</html>
